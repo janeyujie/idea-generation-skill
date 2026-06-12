@@ -1,0 +1,8 @@
+{
+  "problem_statement": "Improve sparse attention so that learned content-adaptive routing matches or beats fixed sparse patterns (BigBird, Longformer) on multi-hop QA tasks at comparable FLOPs, without destabilizing training.",
+  "core_keywords": ["sparse attention", "learned routing", "multi-hop", "BigBird", "Longformer", "FlashAttention", "HotpotQA"],
+  "out_of_scope": ["pre-training cost", "inference quantization"],
+  "max_primary_claims": 2,
+  "frozen_at": "2026-05-29T00:00:00+00:00",
+  "source_run": "fixture"
+}

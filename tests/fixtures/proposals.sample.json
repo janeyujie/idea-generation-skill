@@ -1,0 +1,98 @@
+{
+  "proposals": [
+    {
+      "proposal_id": "seed_routing_gap",
+      "maturity_level": "seed",
+      "source_directions": ["dir_1", "dir_3"],
+      "confidence": 0.85,
+      "evidence_trace": {"items": [
+        {"paper_key": "arxiv:2007.14062", "title": "BigBird", "excerpt": "fixed pattern", "relevance": "baseline"},
+        {"paper_key": "arxiv:2003.05997", "title": "Routing Transformer", "excerpt": "learned routing for LM only", "relevance": "method inspiration"}
+      ]},
+      "details": {
+        "target_gap": "Existing sparse attention (BigBird, Longformer) uses fixed patterns; learned content-adaptive routing has not been validated on multi-hop reasoning, leaving a methodological gap.",
+        "gap_type": "capability_gap",
+        "possible_approaches": ["learned router + FlashAttention block-sparse mask", "hybrid local-window + content routing"],
+        "gap_evidence": [
+          {"paper_key": "arxiv:2007.14062", "evidence_statement": "BigBird fixes its attention pattern at training time.", "what_it_shows": "Demonstrates the dominance of fixed patterns."},
+          {"paper_key": "arxiv:2003.05997", "evidence_statement": "Routing Transformer uses k-means routing only on language modeling.", "what_it_shows": "Learned routing has shown promise but never on multi-hop reasoning."}
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "proposal_id": "hyp_arsa",
+      "maturity_level": "hypothesis",
+      "parent_seed_id": "seed_routing_gap",
+      "confidence": 0.72,
+      "evidence_trace": {"items": [{"paper_key": "arxiv:2003.05997", "title": "Routing Transformer", "excerpt": "k-means routing", "relevance": "mechanism precedent"}]},
+      "details": {
+        "core_claim": "A learned token-level router combined with FlashAttention block-sparse computation can match or beat BigBird/Longformer on multi-hop QA at comparable FLOPs.",
+        "validation_plan": "Train a small router on HotpotQA train split; compare against BigBird-base on Qasper; measure F1 and FLOPs.",
+        "falsification_signal": "F1 < 67.0 on Qasper test",
+        "evidence_for": [{"paper_key": "arxiv:2003.05997"}],
+        "evidence_against": [],
+        "evidence_balance": "one_sided",
+        "nearest_prior_work": ["arxiv:2007.14062", "arxiv:2003.05997", "arxiv:2004.05150"]
+      }
+    },
+    {
+      "proposal_id": "idea_arsa_v1",
+      "maturity_level": "idea",
+      "parent_hypothesis_id": "hyp_arsa",
+      "confidence": 0.7,
+      "evidence_trace": {"items": [{"paper_key": "arxiv:2007.14062"}]},
+      "details": {
+        "title": "ARSA: Adaptive Routing Sparse Attention for Multi-Hop QA",
+        "contribution_type": "method",
+        "novelty_claim": "ARSA tests content-adaptive token routing for multi-hop QA under a fixed FLOPs cap, instead of reusing fixed sparse patterns or k-means language-model routing.",
+        "nearest_prior_work": ["arxiv:2007.14062", "arxiv:2003.05997", "arxiv:2004.05150"],
+        "research_question": "Can learned content-adaptive sparsity beat fixed patterns on multi-hop QA without exceeding 1.2x BigBird FLOPs?",
+        "method_core": "Two-stage architecture: a 2-layer MLP router predicts top-k key tokens per query, then FlashAttention2 block-sparse kernel executes the resulting mask. Trained end-to-end with straight-through estimator.",
+        "datasets": ["HotpotQA distractor", "MuSiQue"],
+        "baselines": ["BigBird", "Longformer"],
+        "metrics": ["Answer F1", "FLOPs", "router entropy", "supporting-fact recall"],
+        "success_criteria": ["At least +2 F1 over BigBird across three seeds while staying below 1.2x FLOPs."],
+        "ablations": ["no router", "frozen router", "router-only without FlashAttention kernel"],
+        "expected_contribution": "First learned-routing sparse attention validated on multi-hop QA.",
+        "key_risks": ["routing collapse", "router overhead exceeds 15%"],
+        "kill_conditions": ["Drop the method-paper framing if routing gains are below +2 F1 or FLOPs exceed 1.2x BigBird."]
+      },
+      "revisions": [
+        {
+          "revision_note": "kill_argument: 3 charges (0 unresolved)",
+          "triggered_by": "kill_argument",
+          "kill_argument": {
+            "attack_paragraph": "This proposal claims learned-routing sparsity beats fixed sparse attention on multi-hop QA, but the contribution risks collapsing into an evaluation study. Routing Transformer already explored learned routing on language modeling and was abandoned for downstream tasks because routing overhead frequently outweighed sparsity gains; without a sharper mechanism story than 'replace clustering with an MLP and add FlashAttention support,' the novelty bar is unclear. Worse, the proposed validation is non-discriminative: a +2 F1 gap on HotpotQA can equally be explained by training-data variance or by hyperparameter tuning, and the paper appears to lack the load-balancing controls that would isolate routing collapse from genuine effect. The single-claim contribution becomes 'we engineered a known idea on a new task' rather than identifying a new mechanism. Rejection is warranted unless mechanism specificity and discriminative ablations are added.",
+            "charges": [
+              {
+                "id": "c1",
+                "charge": "Routing Transformer already explored learned routing for sparse attention; this proposal does not differentiate its mechanism from that line.",
+                "defense": "The novelty_delta in the hypothesis explicitly contrasts our MLP router with k-means routing on three axes (online vs offline, content-conditioned vs cluster-conditioned, FLOPs cap of 5%). The ablation 'no router (fixed local window)' isolates the routing contribution.",
+                "label": "answered_by_current_text",
+                "evidence_pointer": "hyp_arsa.details.novelty_delta"
+              },
+              {
+                "id": "c2",
+                "charge": "A 2-point F1 gap could be variance, not a real effect.",
+                "defense": "The validation_plan requires three independent runs on HotpotQA distractor + MuSiQue with confidence intervals, plus the falsification_signal sets F1 < 67.0 as the explicit kill threshold derived from BigBird's reported variance.",
+                "label": "answered_by_current_text",
+                "evidence_pointer": "hyp_arsa.details.falsification_signal"
+              },
+              {
+                "id": "c3",
+                "charge": "Routing collapse risk is not separated from genuine effect.",
+                "defense": "Ablations include 'frozen router' which freezes routing decisions early in training; if F1 is the same as the trainable router, routing collapse explains the result.",
+                "label": "answered_by_current_text",
+                "evidence_pointer": "idea_arsa_v1.details.ablations"
+              }
+            ],
+            "answered": 3,
+            "partially_answered": 0,
+            "unresolved": 0
+          }
+        }
+      ]
+    }
+  ]
+}

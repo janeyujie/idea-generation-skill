@@ -1,0 +1,8 @@
+{
+  "target_summary": "Improving long-context multi-hop reasoning by going from fixed sparse attention patterns to learned content-adaptive routing.",
+  "research_directions": [
+    {"direction_id": "dir_1", "description": "Sparse attention method landscape including BigBird, Longformer and learned routing.", "rationale": "Understanding current methods is the foundation for finding gaps.", "priority": "high", "context": {"dimension": "methodology", "anchor_concepts": ["sparse attention", "learned routing"]}},
+    {"direction_id": "dir_2", "description": "Long-context multi-hop reasoning benchmarks and where they expose attention failures.", "rationale": "Benchmark choice determines what failure modes we measure.", "priority": "high", "context": {"dimension": "formulation", "anchor_concepts": ["HotpotQA", "MuSiQue"]}},
+    {"direction_id": "dir_3", "description": "Hardware-aware attention implementations and their custom-mask APIs.", "rationale": "Engineering feasibility depends on hardware support.", "priority": "medium", "context": {"dimension": "frontier", "anchor_concepts": ["FlashAttention", "block-sparse"]}}
+  ]
+}

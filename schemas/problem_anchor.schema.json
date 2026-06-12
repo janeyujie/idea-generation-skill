@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "problem_anchor.schema.json",
+  "title": "Problem Anchor — frozen at run start, used to detect scope drift across iterations",
+  "type": "object",
+  "required": ["problem_statement", "core_keywords", "frozen_at"],
+  "additionalProperties": true,
+  "properties": {
+    "problem_statement": {
+      "type": "string",
+      "minLength": 60,
+      "maxLength": 1200,
+      "description": "≤200 word frozen restatement of the user's target. Copied verbatim into every refinement round; never edited after Stage 1."
+    },
+    "core_keywords": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 12,
+      "items": {"type": "string", "minLength": 2},
+      "description": "3-12 anchor terms (technical concepts, datasets, methods, problem dimensions) extracted from problem_statement. Drift detector requires at least 1 of these to appear in every idea.research_question."
+    },
+    "out_of_scope": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Optional: tangential directions explicitly excluded (e.g. 'pre-training cost', 'inference quantization')."
+    },
+    "max_primary_claims": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 2,
+      "description": "ARIS-style cap on independent claims per idea (prevents scope creep)."
+    },
+    "frozen_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp when the anchor was committed."
+    },
+    "source_run": {
+      "type": "string",
+      "description": "Optional: previous run that this anchor was carried from."
+    }
+  }
+}

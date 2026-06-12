@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "information_pool.schema.json",
+  "title": "Information Pool",
+  "type": "object",
+  "required": ["papers", "web_results"],
+  "additionalProperties": true,
+  "properties": {
+    "papers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["paper_key", "title"],
+        "additionalProperties": true,
+        "properties": {
+          "paper_key": {"type": "string"},
+          "title": {"type": "string"},
+          "abstract": {"type": "string"},
+          "tldr": {"type": "string"},
+          "arxiv_id": {"type": "string"},
+          "doi": {"type": "string"},
+          "year": {"type": ["integer", "null"]},
+          "venue": {"type": "string"},
+          "authors": {"type": "string"},
+          "url": {"type": "string"},
+          "pdf_url": {"type": "string"},
+          "citation_count": {"type": "integer"},
+          "source": {"type": "string"},
+          "ingested_at": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "web_results": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["url"],
+        "additionalProperties": true,
+        "properties": {
+          "url": {"type": "string"},
+          "title": {"type": "string"},
+          "snippet": {"type": "string"},
+          "source_provider": {"type": "string"},
+          "ingested_at": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "metadata": {"type": "object"}
+  }
+}

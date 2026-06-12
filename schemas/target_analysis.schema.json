@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "target_analysis.schema.json",
+  "title": "Target Analysis",
+  "type": "object",
+  "required": ["target_summary", "research_directions"],
+  "additionalProperties": true,
+  "properties": {
+    "target_summary": {"type": "string", "minLength": 30},
+    "research_directions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["direction_id", "description", "rationale", "priority"],
+        "additionalProperties": true,
+        "properties": {
+          "direction_id": {"type": "string", "pattern": "^dir_[0-9]+$"},
+          "description": {"type": "string", "minLength": 30},
+          "rationale": {"type": "string", "minLength": 20},
+          "priority": {"type": "string", "enum": ["high", "medium"]},
+          "context": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "dimension": {"type": "string", "enum": ["methodology", "formulation", "limitation", "frontier", "bridge"]},
+              "focus": {"type": "string"},
+              "anchor_concepts": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

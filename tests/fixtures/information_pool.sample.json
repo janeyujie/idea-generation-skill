@@ -1,0 +1,11 @@
+{
+  "papers": {
+    "arxiv:2007.14062": {"paper_key": "arxiv:2007.14062", "title": "BigBird", "year": 2020, "venue": "NeurIPS", "authors": "Zaheer et al.", "url": "https://arxiv.org/abs/2007.14062", "source": "manual", "citation_count": 2847, "verified": true},
+    "arxiv:2003.05997": {"paper_key": "arxiv:2003.05997", "title": "Routing Transformer", "year": 2021, "venue": "TACL", "authors": "Roy et al.", "url": "https://arxiv.org/abs/2003.05997", "source": "manual", "citation_count": 312, "verified": true},
+    "arxiv:2004.05150": {"paper_key": "arxiv:2004.05150", "title": "Longformer", "year": 2020, "venue": "arXiv", "authors": "Beltagy et al.", "url": "https://arxiv.org/abs/2004.05150", "source": "manual", "citation_count": 3102, "verified": true}
+  },
+  "web_results": {
+    "https://github.com/Dao-AILab/flash-attention": {"url": "https://github.com/Dao-AILab/flash-attention", "title": "FlashAttention repo", "snippet": "IO-aware exact attention with custom mask support.", "source_provider": "manual"}
+  },
+  "metadata": {"updated_at": "2026-05-28T00:00:00+00:00", "merge_count": 1, "paper_count": 3, "web_count": 1}
+}
